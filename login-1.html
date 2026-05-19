@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Halaman login</title>
+
+    <style>
+      :root {
+        --navy: #12355b;
+        --teal: #10bfa3;
+        --coral: #ff6b6b;
+        --soft: #f7fbff;
+        --text: #1f2937;
+      }
+
+      body {
+        margin: 0;
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        background:
+          radial-gradient(circle at top left, rgba(16, 191, 163, 0.28), transparent 32%),
+          linear-gradient(135deg, #12355b, #1b4f72 45%, #10bfa3);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        height: 100vh;
+        padding: 16px;
+        box-sizing: border-box;
+        
+      }
+
+      .kotak-login {
+        background: var(--soft);
+        width: 100%;
+        max-width: 320px;
+        padding: 30px;
+        border-radius: 12px;
+        box-shadow: 0 18px 40px rgba(18, 53, 91, 0.28);
+        border-top: 5px solid var(--coral);
+      }
+
+      h2 {
+        margin: 0 0 20px;
+        text-align: center;
+        color: var(--navy);
+      }
+
+      .input {
+        width: 100%;
+        padding: 10px;
+        margin: 10px 0;
+        border: 2px solid #d8e4ef;
+        border-radius: 6px;
+        box-sizing: border-box;
+        color: var(--text);
+        background: white;
+      }
+
+      .input:focus {
+        border-color: var(--teal);
+        outline: none;
+        box-shadow: 0 0 0 3px rgba(16, 191, 163, 0.16);
+      }
+
+      .button {
+        width: 100%;
+        padding: 12px;
+        background: linear-gradient(135deg, var(--coral), #ff8a5b);
+        color: white;
+        border: none;
+        border-radius: 6px;
+        cursor: pointer;
+        font-weight: bold;
+        box-shadow: 0 10px 20px rgba(255, 107, 107, 0.28);
+      }
+
+      .button:hover {
+        background: linear-gradient(135deg, #ff5a5a, var(--coral));
+      }
+
+      .pesan {
+        color: #d62828;
+        font-size: 14px;
+        min-height: 20px;
+        text-align: center;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="kotak-login">
+      <h2>Login</h2>
+      <input class="input" type="text" id="username" placeholder="Username">
+      <input class="input" type="password" id="password" placeholder="Password">
+      <p class="pesan" id="pesan"></p>
+      <button class="button" onclick="login()">Masuk</button>
+    </div>
+
+    <script>
+      function login() {
+        var username = document.getElementById("username").value;
+        var password = document.getElementById("password").value;
+        var pesan = document.getElementById("pesan");
+
+        if (username == "" || password == "") {
+          pesan.textContent = "Username dan password harus diisi";
+          return;
+        }
+
+        if (username == "admin" && password == "12345") {
+          window.location.href = "index.html";
+        } else {
+          pesan.textContent = "Username atau password salah";
+        }
+      }
+    </script>
+  </body>
+</html>
